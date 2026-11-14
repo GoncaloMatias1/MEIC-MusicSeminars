@@ -1,0 +1,5 @@
+# dataset original (3.5 GB) - descarregar do Kaggle, ver README
+data/charts.csv
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
