@@ -23,7 +23,6 @@ per_month = []
 for chunk in pd.read_csv(SRC, chunksize=1_000_000, dtype={"streams": "float64"}):
     n_rows += len(chunk)
     na = chunk.isna().sum() if na is None else na + chunk.isna().sum()
-    # limpeza: o id da faixa e a ultima parte do url; nomes em falta ficam "Unknown"
     chunk["track_id"] = chunk["url"].str.rsplit("/", n=1).str[-1]
     chunk["title"] = chunk["title"].fillna("Unknown")
     chunk["artist"] = chunk["artist"].fillna("Unknown")

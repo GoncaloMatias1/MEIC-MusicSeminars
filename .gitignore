@@ -3,3 +3,5 @@ data/charts.csv
 .DS_Store
 .ipynb_checkpoints/
 __pycache__/
+data/_*.pkl
+data/crossover_series.pkl

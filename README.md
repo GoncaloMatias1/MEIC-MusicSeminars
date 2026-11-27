@@ -2,22 +2,38 @@
 
 Group project for the Computational Musicology seminar (FEUP, MEIC).
 
-**Research question:** do songs that go viral reach the top of the streaming charts?
+**Topic:** virality vs. streaming success on Spotify, 2017-2021.
+
+- **RQ1** Does virality (Viral 50) precede and help predict success (Top 200), or the other way round? Does it differ across countries?
+- **RQ2** What share of viral tracks reaches the Top 200 in each country?
+- **RQ3** Do viral tracks have distinctive characteristics (remixes, collaborations, tempo, duration...)?
 
 ## Data
 
-*Spotify Charts* (Kaggle, user `dhruvildave`): all daily Top 200 and Viral 50 charts, 2017-2021, 70 regions, 26.2M rows.
+*Spotify Charts* (Kaggle, user `dhruvildave`): all daily Top 200 and Viral 50 charts, 1 Jan 2017 - 31 Dec 2021, 70 regions, 26.2M rows.
+Licence: Open Database License (ODbL) for the database; chart contents (c) Spotify. Used here for academic research, with attribution.
 
-- `data/track_chart_summary.csv.gz` - one row per (region, chart, track), built from the raw file. In the repo; enough to run the notebooks.
-- `data/raw_stats.csv` - chart rows per month.
-- `data/charts.csv` - raw file (3.5 GB), **not in the repo**. Only needed to rebuild the summary: download it from Kaggle ("Spotify Charts" by dhruvildave), put it in `data/` and run `python src/prepare_data.py`.
+| File | In git | Made by | Content |
+|---|---|---|---|
+| `data/charts.csv` | no (3.5 GB) | download from Kaggle | raw charts |
+| `data/track_chart_summary.csv.gz` | yes | `src/prepare_data.py` | one row per region, chart and track |
+| `data/raw_stats.csv` | yes | `src/prepare_data.py` | chart rows per month |
+| `data/chart_dates.csv.gz` | yes | `src/extract_series.py` | days on which each chart was published, per region |
+| `data/crossover_series.pkl` | no (260 MB) | `src/extract_series.py` | daily positions of tracks that were in both charts |
+| `data/granger/*.csv` | yes | `src/granger.py` | Granger test results per track, 10 markets |
 
-## Structure
+## Pipeline
 
-- `src/prepare_data.py` - cleaning and reduction of the raw file.
-- `notebooks/01_exploration.ipynb` - dataset statistics and first results.
-- `figures/` - plots exported by the notebook (for the slides).
+```bash
+pip install pandas numpy scipy statsmodels matplotlib jupyter
+python src/prepare_data.py data/charts.csv      # ~3-5 min
+python src/extract_series.py data/charts.csv    # ~2-3 min
+python src/granger.py                           # ~15 min (10 markets)
+```
 
-## Requirements
+Then open the notebooks:
 
-`pip install pandas numpy matplotlib jupyter`
+- `notebooks/01_exploration.ipynb` - dataset statistics, data quality, first results.
+- `notebooks/02_causality_and_characteristics.ipynb` - crossover rate per region (RQ2), Granger causality (RQ1), title characteristics (RQ3).
+
+Tables used in the report are saved in `results/`, figures in `figures/`.
