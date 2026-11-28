@@ -1,11 +1,12 @@
-"""Reduz o charts.csv (Spotify Charts, Kaggle, ~3.5 GB) a uma tabela pequena.
+"""Reduce charts.csv (Spotify Charts, Kaggle, ~3.5 GB) to a small summary table.
 
-Entrada : data/charts.csv  (26M linhas: title, rank, date, artist, url, region, chart, trend, streams)
-Saida   : data/track_chart_summary.csv.gz
-          uma linha por (region, chart, track_id) com a primeira e ultima data no chart,
-          numero de dias no chart, melhor posicao e total de streams (so top200).
+Input : data/charts.csv  (26M rows: title, rank, date, artist, url, region, chart, trend, streams)
+Output: data/track_chart_summary.csv.gz
+          one row per (region, chart, track_id) with the first and last date on the chart,
+          number of days on the chart, best position and total streams (Top 200 only).
+        data/raw_stats.csv  chart rows per month
 
-Uso: python src/prepare_data.py [caminho/para/charts.csv]
+Usage: python src/prepare_data.py [path/to/charts.csv]
 """
 import sys
 from pathlib import Path
@@ -35,7 +36,7 @@ for chunk in pd.read_csv(SRC, chunksize=1_000_000, dtype={"streams": "float64"})
     parts.append(g.reset_index())
 
 df = pd.concat(parts)
-# o mesmo (region, chart, track) pode aparecer em varios chunks: volta a agregar
+# the same (region, chart, track) can appear in several chunks: aggregate again
 df = df.groupby(KEYS).agg(
     title=("title", "first"), artist=("artist", "first"),
     first_date=("first_date", "min"), last_date=("last_date", "max"),
@@ -47,6 +48,6 @@ pm = pd.concat(per_month).groupby(level=[0, 1]).sum().unstack(fill_value=0)
 pm.index.name = "month"
 pm.to_csv(STATS)
 
-print(f"linhas lidas: {n_rows:,}")
-print("valores em falta por coluna:\n", na.to_string())
-print(f"linhas na tabela resumo: {len(df):,} -> {OUT}")
+print(f"rows read: {n_rows:,}")
+print("missing values per column:\n", na.to_string())
+print(f"rows in summary table: {len(df):,} -> {OUT}")
