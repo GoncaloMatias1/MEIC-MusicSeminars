@@ -17,6 +17,7 @@ Licence: Open Database License (ODbL) for the database; chart contents (c) Spoti
 |---|---|---|---|
 | `data/charts.csv` | no (3.5 GB) | download from Kaggle | raw charts |
 | `data/track_chart_summary.csv.gz` | yes | `src/prepare_data.py` | one row per region, chart and track |
+| `data/tracks.csv` | no (931 MB) | Zenodo download below | Spotify audio features |
 | `data/raw_stats.csv` | yes | `src/prepare_data.py` | chart rows per month |
 | `data/chart_dates.csv.gz` | yes | `src/extract_series.py` | days on which each chart was published, per region |
 | `data/crossover_series.pkl` | no (260 MB) | `src/extract_series.py` | daily positions of tracks that were in both charts |
@@ -35,5 +36,6 @@ Then open the notebooks:
 
 - `notebooks/01_exploration.ipynb` - dataset statistics, data quality, first results.
 - `notebooks/02_causality_and_characteristics.ipynb` - crossover rate per region (RQ2), Granger causality (RQ1), title characteristics (RQ3).
+- `notebooks/03_audio_features.ipynb` - Global chart track audio-feature coverage and comparisons (RQ3).
 
 Tables used in the report are saved in `results/`, figures in `figures/`.
