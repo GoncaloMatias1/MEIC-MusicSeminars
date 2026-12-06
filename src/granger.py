@@ -1,18 +1,3 @@
-"""Granger causality between virality (Viral 50) and success (Top 200), per track and region.
-
-Follows Oliveira et al. (2025): each chart position is turned into a rank score
-(Viral 50: 51 - rank, Top 200: 201 - rank, 0 when the track is not on the chart),
-giving two daily time series per track. For each series pair we
-  1. keep only days on which both charts were published in that region,
-  2. use the window from the first to the last day the track appears in either chart,
-  3. skip short or flat series (fewer than MIN_DAYS days on each chart, window < MIN_WINDOW),
-  4. difference both series if an ADF test says either is non-stationary,
-  5. pick the VAR lag order by AIC (1..MAX_LAG) and run Granger F-tests in both directions.
-
-Input : data/crossover_series.pkl, data/chart_dates.csv.gz   (from extract_series.py)
-Output: data/granger/<region>.csv  one row per tested track
-Usage : python src/granger.py [region ...]     (default: the regions in DEFAULT_REGIONS)
-"""
 import sys, warnings, time
 from pathlib import Path
 from multiprocessing import Pool

@@ -2,6 +2,8 @@
 
 Group project for the Computational Musicology seminar (FEUP, MEIC).
 
+**Group 4:** Inês Soares (up202108852), Gonçalo Abreu (up202108703), Tiago Simões (up202108857).
+
 **Topic:** virality vs. streaming success on Spotify, 2017-2021.
 
 - **RQ1** Does virality (Viral 50) precede and help predict success (Top 200), or the other way round? Does it differ across countries?

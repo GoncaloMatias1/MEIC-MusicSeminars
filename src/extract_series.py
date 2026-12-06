@@ -1,13 +1,3 @@
-"""Extract the daily chart positions of every crossover track (in both charts of the same region).
-
-Input : data/charts.csv                    (raw Kaggle file, 26M rows)
-        data/track_chart_summary.csv.gz    (from prepare_data.py)
-Output: data/crossover_series.pkl          region, track_id, date, chart, rank  (~15M rows, not in git)
-        data/chart_dates.csv.gz            region, chart, date  (days on which each chart was published)
-
-Usage: python src/extract_series.py [path/to/charts.csv]
-       python src/extract_series.py [path/to/charts.csv] --part I --nparts N   (process a slice, then --merge N)
-"""
 import sys
 from pathlib import Path
 import pandas as pd

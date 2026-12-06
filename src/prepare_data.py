@@ -1,13 +1,3 @@
-"""Reduce charts.csv (Spotify Charts, Kaggle, ~3.5 GB) to a small summary table.
-
-Input : data/charts.csv  (26M rows: title, rank, date, artist, url, region, chart, trend, streams)
-Output: data/track_chart_summary.csv.gz
-          one row per (region, chart, track_id) with the first and last date on the chart,
-          number of days on the chart, best position and total streams (Top 200 only).
-        data/raw_stats.csv  chart rows per month
-
-Usage: python src/prepare_data.py [path/to/charts.csv]
-"""
 import sys
 from pathlib import Path
 import pandas as pd
@@ -36,7 +26,6 @@ for chunk in pd.read_csv(SRC, chunksize=1_000_000, dtype={"streams": "float64"})
     parts.append(g.reset_index())
 
 df = pd.concat(parts)
-# the same (region, chart, track) can appear in several chunks: aggregate again
 df = df.groupby(KEYS).agg(
     title=("title", "first"), artist=("artist", "first"),
     first_date=("first_date", "min"), last_date=("last_date", "max"),
